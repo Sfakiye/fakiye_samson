@@ -6,6 +6,7 @@ import {
 } from "./api/v1/middleware/logger";
 import errorHandler from "./api/v1/middleware/errorHandler";
 import healthRoutes from "./api/v1/routes/healthRoutes";
+import loanRoutes from "./api/v1/routes/loanRoutes";
 
 const app: Application = express();
 
@@ -18,6 +19,7 @@ if (process.env.NODE_ENV !== "production" && process.env.NODE_ENV !== "test") {
 app.use(express.json());
 
 app.use("/api/v1/health", healthRoutes);
+app.use("/api/v1/loans", loanRoutes);
 
 app.use(errorHandler);
 

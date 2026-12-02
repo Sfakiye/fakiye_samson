@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+.env
+
+# Logs - never commit log files
+logs/
+*.log
+
+# Firebase Admin SDK service account key - NEVER commit this
+serviceAccountKey.json
+*-firebase-adminsdk-*.json

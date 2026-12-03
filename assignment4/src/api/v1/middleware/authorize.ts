@@ -8,7 +8,8 @@ const isAuthorized = (opts: AuthorizationOptions): MiddlewareFunction => {
         try {
             const role: Role | undefined = res.locals.role;
             const uid: string | undefined = res.locals.uid;
-            const id: string | undefined = req.params.id;
+            const id: string | undefined =
+                typeof req.params.id === "string" ? req.params.id : undefined;
 
             if (opts.allowSameUser && id && uid === id) {
                 next();

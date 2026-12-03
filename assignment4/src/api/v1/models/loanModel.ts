@@ -14,12 +14,11 @@ export const LOAN_STATUSES: LoanStatus[] = [
 ];
 
 export interface Loan {
-    id: string;
+    id: number;
     applicant: string;
     amount: number;
     status: LoanStatus;
     createdAt: string;
-    updatedAt: string;
 }
 
 export interface CreateLoanInput {

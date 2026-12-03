@@ -1,5 +1,4 @@
 export interface SuccessResponse<T> {
-    success: true;
     message?: string;
     data?: T;
 }
@@ -17,7 +16,6 @@ export const successResponse = <T>(
     data?: T,
     message?: string
 ): SuccessResponse<T> => ({
-    success: true,
     message,
     data,
 });

@@ -17,6 +17,8 @@ const validationError = (message: string): ServiceError =>
 const isLoanStatus = (value: unknown): value is LoanStatus =>
     typeof value === "string" && LOAN_STATUSES.includes(value as LoanStatus);
 
+const loanIdFrom = (req: Request): number => Number(req.params.id);
+
 const parseCreateInput = (body: unknown): CreateLoanInput => {
     const { applicant, amount, status } = (body ?? {}) as Record<string, unknown>;
     if (typeof applicant !== "string" || applicant.trim() === "") {
@@ -65,7 +67,11 @@ export const getAllLoans = (
 ): void => {
     try {
         const loans: Loan[] = loanService.getAllLoans();
-        res.status(HTTP_STATUS.OK).json(successResponse(loans, "Loans retrieved"));
+        res.status(HTTP_STATUS.OK).json({
+            message: "Loan applications retrieved",
+            count: loans.length,
+            data: loans,
+        });
     } catch (error: unknown) {
         next(error);
     }
@@ -77,8 +83,8 @@ export const getLoanById = (
     next: NextFunction
 ): void => {
     try {
-        const loan: Loan = loanService.getLoanById(String(req.params.id));
-        res.status(HTTP_STATUS.OK).json(successResponse(loan, "Loan retrieved"));
+        const loan: Loan = loanService.getLoanById(loanIdFrom(req));
+        res.status(HTTP_STATUS.OK).json(successResponse(loan, "Loan application retrieved"));
     } catch (error: unknown) {
         next(error);
     }
@@ -103,10 +109,7 @@ export const updateLoan = (
     next: NextFunction
 ): void => {
     try {
-        const loan: Loan = loanService.updateLoan(
-            String(req.params.id),
-            parseUpdateInput(req.body)
-        );
+        const loan: Loan = loanService.updateLoan(loanIdFrom(req), parseUpdateInput(req.body));
         res.status(HTTP_STATUS.OK).json(successResponse(loan, "Loan application updated"));
     } catch (error: unknown) {
         next(error);
@@ -119,7 +122,7 @@ export const deleteLoan = (
     next: NextFunction
 ): void => {
     try {
-        loanService.deleteLoan(String(req.params.id));
+        loanService.deleteLoan(loanIdFrom(req));
         res.status(HTTP_STATUS.OK).json(successResponse(undefined, "Loan application deleted"));
     } catch (error: unknown) {
         next(error);
